@@ -241,6 +241,7 @@ GameObject:
   m_Component:
   - component: {fileID: 188226966}
   - component: {fileID: 188226967}
+  - component: {fileID: 188226968}
   m_Layer: 0
   m_Name: Pinza
   m_TagString: Untagged
@@ -285,6 +286,21 @@ MonoBehaviour:
   capasObstaculo:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &188226968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188226965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8f6f78a5dc747e418d667b7be135bd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AgarrePieza
+  pinza: {fileID: 188226967}
+  pieza: {fileID: 1990831100}
+  minijuego: {fileID: 517181671}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0

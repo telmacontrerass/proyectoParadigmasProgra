@@ -6,6 +6,7 @@ public class ArmsPanMovement : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private Space movementSpace = Space.World;
+    [SerializeField] private float alturaMinima = 0.32f;   // NUEVO: tope para no atravesar la mesa
 
     [Header("Keys")]
     [SerializeField] private Key leftKey = Key.LeftArrow;
@@ -19,7 +20,6 @@ public class ArmsPanMovement : MonoBehaviour
         Move(direction);
     }
 
-    
     private Vector2 ReadDirection()
     {
         Keyboard keyboard = Keyboard.current;
@@ -39,5 +39,10 @@ public class ArmsPanMovement : MonoBehaviour
 
         Vector3 movement = new Vector3(direction.x, direction.y, 0f).normalized;
         transform.Translate(movement * moveSpeed * Time.deltaTime, movementSpace);
+
+        // NUEVO: no bajar de la altura mínima
+        Vector3 posicion = transform.position;
+        posicion.y = Mathf.Max(posicion.y, alturaMinima);
+        transform.position = posicion;
     }
-}
+}      

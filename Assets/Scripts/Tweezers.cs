@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM
@@ -12,6 +13,7 @@ public enum EstadoPinza
     Abriendo
 }
 
+// Patrón Observer: la pinza (publisher) avisa cuando cambia de estado
 public class PinzaBasica : MonoBehaviour
 {
     [Header("Dedos (cada uno necesita un BoxCollider)")]
@@ -33,6 +35,31 @@ public class PinzaBasica : MonoBehaviour
     private readonly Collider[] buffer = new Collider[8];
 
     public EstadoPinza Estado => estado;
+
+    // ---------- Observer ----------
+
+    public event Action<EstadoPinza> EstadoCambiado;
+
+    private void CambiarEstado(EstadoPinza nuevo)
+    {
+        estado = nuevo;
+        EstadoCambiado?.Invoke(nuevo);   // avisa a los suscriptores
+    }
+
+    // true si los dos dedos están tocando el objeto
+    public bool Sujeta(Collider objeto)
+    {
+        return Toca(colIzq, objeto) && Toca(colDer, objeto);
+    }
+
+    private bool Toca(BoxCollider dedo, Collider objeto)
+    {
+        Bounds zona = dedo.bounds;
+        zona.Expand(0.04f);              // un poco de margen
+        return zona.Intersects(objeto.bounds);
+    }
+
+    // ---------- Unity ----------
 
     private void Awake()
     {
@@ -82,12 +109,12 @@ public class PinzaBasica : MonoBehaviour
         {
             case EstadoPinza.Abierta:
             case EstadoPinza.Abriendo:
-                estado = EstadoPinza.Cerrando;
+                CambiarEstado(EstadoPinza.Cerrando);
                 break;
 
             case EstadoPinza.Cerrada:
             case EstadoPinza.Cerrando:
-                estado = EstadoPinza.Abriendo;
+                CambiarEstado(EstadoPinza.Abriendo);
                 break;
         }
     }
@@ -104,7 +131,7 @@ public class PinzaBasica : MonoBehaviour
         // Si ningún dedo puede avanzar más, la pinza ha terminado de cerrar
         if (!izqSeMueve && !derSeMueve)
         {
-            estado = EstadoPinza.Cerrada;
+            CambiarEstado(EstadoPinza.Cerrada);
         }
     }
 
@@ -118,7 +145,7 @@ public class PinzaBasica : MonoBehaviour
 
         if (distIzq >= distanciaAbierta && distDer >= distanciaAbierta)
         {
-            estado = EstadoPinza.Abierta;
+            CambiarEstado(EstadoPinza.Abierta);
         }
     }
 
