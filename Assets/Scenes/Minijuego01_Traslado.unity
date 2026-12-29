@@ -405,7 +405,7 @@ MonoBehaviour:
   pieza: {fileID: 1990831101}
   mesa: {fileID: 69687026}
   zonaDestino: {fileID: 685416240}
-  piezaSujeta: 0
+  piezaSujeta: 1
 --- !u!1 &685416239
 GameObject:
   m_ObjectHideFlags: 0
