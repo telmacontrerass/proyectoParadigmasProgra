@@ -600,8 +600,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a442e4e162e08ea41b5decb076f01704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArmsPanMovement
-  moveSpeed: 2
+  moveSpeed: 0.8
   movementSpace: 0
+  alturaMinima: 0.32
   leftKey: 15
   rightKey: 18
   upKey: 32
@@ -618,7 +619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17ee7d6d4a80619478529807dd5e1243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArmsMovement
-  movementVelocity: 2
+  movementVelocity: 0.8
   movementAxis: {x: 0, y: 0, z: -1}
   fowardKey: 37
   backwardKey: 33
@@ -684,7 +685,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: d8e917fa33af51347af4589134da9b37, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -949,7 +950,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: d8e917fa33af51347af4589134da9b37, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1061,7 +1062,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: d8e917fa33af51347af4589134da9b37, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
