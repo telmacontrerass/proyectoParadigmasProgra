@@ -35,4 +35,6 @@ public class Maze
         c.x < 0 || c.y < 0 || c.x >= Width || c.y >= Height || rows[c.y][c.x] == '#';
 
     public static Vector3 ToWorld(Vector2Int c, float h = 0f) => new Vector3(c.x, h, -c.y);
+    public static Vector2Int ToCell(Vector3 p) =>
+    new Vector2Int(Mathf.RoundToInt(p.x), Mathf.RoundToInt(-p.z));
 }

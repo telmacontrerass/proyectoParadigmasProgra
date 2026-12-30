@@ -11,6 +11,16 @@ public class GameManager : MonoBehaviour
         maze = new Maze(Maze.TestLevel);
         builder.Build(maze);
         PlaceCamera();
+        CreatePlayer();
+    }
+
+    void CreatePlayer()
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = "Jugador";
+        go.transform.localScale = Vector3.one * 0.6f;
+        go.GetComponent<Renderer>().material.color = Color.blue;
+        go.AddComponent<PlayerPiece>().Init(maze);
     }
 
     void PlaceCamera()
