@@ -1,0 +1,24 @@
+using UnityEngine;
+
+// Coordina el juego
+public class GameManager : MonoBehaviour
+{
+    readonly MazeBuilder builder = new MazeBuilder();
+    Maze maze;
+
+    void Start()
+    {
+        maze = new Maze(Maze.TestLevel);
+        builder.Build(maze);
+        PlaceCamera();
+    }
+
+    void PlaceCamera()
+    {
+        var cam = Camera.main;
+        cam.orthographic = true;
+        cam.orthographicSize = maze.Height / 2f + 2f;
+        cam.transform.position = new Vector3((maze.Width - 1) / 2f, 20, -(maze.Height - 1) / 2f);
+        cam.transform.rotation = Quaternion.Euler(90, 0, 0);
+    }
+}
