@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     int level, hits;
     bool completed;
     PathRecorder recorder;
-    PathView mine, shortest;
+    PathView mine, shortest, safest;
 
     void Awake()
     {
@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
         player = go.AddComponent<PlayerPiece>();
         mine = new PathView("MiCamino", Color.purple, 0.55f);
         shortest = new PathView("Corto", Color.lightBlue, 0.45f);
+        safest = new PathView("Seguro", Color.green, 0.5f);
     }
 
     void Start() => Load(0);
@@ -36,6 +37,7 @@ public class GameManager : MonoBehaviour
         recorder = new PathRecorder();
         mine.Hide();
         shortest.Hide();
+        safest.Hide();
     }
 
     void PlaceCamera()
@@ -81,6 +83,8 @@ public class GameManager : MonoBehaviour
         if (GUILayout.Button("Mi camino (morado)")) mine.Toggle(recorder.Cells);
         if (GUILayout.Button("Camino más corto (azul claro)"))
             shortest.Toggle(AStar.Find(maze, new ShortestCost()));
+        if (GUILayout.Button("Camino más seguro (verde)"))
+            safest.Toggle(AStar.Find(maze, new SafestCost()));
         if (GUILayout.Button("Reiniciar")) Load(level);
         if (completed && GUILayout.Button("Siguiente nivel")) Load((level + 1) % Maze.Levels.Length);
         GUILayout.EndArea();

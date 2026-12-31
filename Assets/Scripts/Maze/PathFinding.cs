@@ -12,6 +12,18 @@ public class ShortestCost : IPathCost
     public float Cost(Maze maze, Vector2Int next, bool turns) => 1f;
 }
 
+public class SafestCost : IPathCost
+{
+    public float Cost(Maze maze, Vector2Int next, bool turns)
+    {
+        float cost = 1f + (turns ? 2f : 0f);
+        for (int x = -1; x <= 1; x++)
+            for (int y = -1; y <= 1; y++)
+                if (maze.IsWall(next + new Vector2Int(x, y))) cost += 0.3f;
+        return cost;
+    }
+}
+
 public static class AStar
 {
     static readonly Vector2Int[] Dirs =
