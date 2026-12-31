@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     readonly MazeBuilder builder = new MazeBuilder();
+    readonly OperatingRoom room = new OperatingRoom();
     Maze maze;
     PlayerPiece player;
     PathRecorder recorder;
@@ -43,6 +44,7 @@ public class GameManager : MonoBehaviour
         aiMessage = "";
         maze = new Maze(Maze.Levels[level]);
         builder.Build(maze);
+        room.Build(maze);
         player.Init(maze);
         player.Frozen = false;
         aiPiece.SetActive(false);
@@ -116,7 +118,7 @@ public class GameManager : MonoBehaviour
     void OnGUI()
     {
         GUILayout.BeginArea(new Rect(10, 10, 240, 320));
-        GUILayout.Box($"Nivel {level + 1} · Choques: {hits}");
+        GUILayout.Box($"Intervención {level + 1} · Lesiones: {hits}\nLleva la cápsula hasta el tumor");
         if (GUILayout.Button("Mi camino (morado)")) mine.Toggle(recorder.Cells);
         if (GUILayout.Button("Camino más corto (azul claro)"))
             shortest.Toggle(AStar.Find(maze, new ShortestCost()));
