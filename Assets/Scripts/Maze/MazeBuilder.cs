@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Crea los objetos 3D del laberinto (patrón Factory)
 public class MazeBuilder
 {
     GameObject root;

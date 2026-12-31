@@ -5,25 +5,22 @@ public class PlayerPiece : MonoBehaviour
 {
     const float Half = 0.3f, Speed = 3f;
     Maze maze;
-    bool touching;
-    bool done;
+    bool touching; 
+    bool done;     
+    public bool Frozen; 
 
     public void Init(Maze m)
     {
         maze = m;
-        transform.position = Maze.ToWorld(m.Start);
         done = false;
         touching = false;
+        transform.position = Maze.ToWorld(m.Start);
     }
 
     void Update()
     {
         var k = Keyboard.current;
-        if (Maze.ToCell(transform.position) == maze.Goal)
-        {
-            done = true;
-            GameEvents.RaiseLevelCompleted();
-        }
+        if (Frozen || done || maze == null || k == null) return;
 
         float x = 0, z = 0;
         if (k.aKey.isPressed || k.leftArrowKey.isPressed) x -= 1;
@@ -35,6 +32,12 @@ public class PlayerPiece : MonoBehaviour
         bool hitX = TryMove(new Vector3(x * step, 0, 0));
         bool hitZ = TryMove(new Vector3(0, 0, z * step));
         if (x != 0 || z != 0) touching = hitX || hitZ;
+
+        if (Maze.ToCell(transform.position) == maze.Goal)
+        {
+            done = true;
+            GameEvents.RaiseLevelCompleted();
+        }
     }
 
     bool TryMove(Vector3 delta)

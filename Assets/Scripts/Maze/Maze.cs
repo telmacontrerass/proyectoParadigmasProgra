@@ -1,9 +1,7 @@
 using UnityEngine;
 
-// '#' pared, '.' libre, 'S' salida, 'M' meta
 public class Maze
 {
-    // De difícil a fácil
     public static readonly string[][] Levels =
     {
         new[] {

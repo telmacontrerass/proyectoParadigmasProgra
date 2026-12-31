@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -6,38 +6,49 @@ public class GameManager : MonoBehaviour
     readonly MazeBuilder builder = new MazeBuilder();
     Maze maze;
     PlayerPiece player;
-    int level, hits;
-    bool completed;
     PathRecorder recorder;
-    PathView mine, shortest, safest;
+    PathView mine, shortest, safest, ai;
+    GameObject aiPiece;
+    int level, hits;
+    bool completed, training;
+    string aiMessage = "";
 
     void Awake()
     {
-        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        go.name = "Jugador";
-        go.transform.localScale = Vector3.one * 0.6f;
-        go.GetComponent<Renderer>().material.color = Color.blue;
-        player = go.AddComponent<PlayerPiece>();
-        mine = new PathView("MiCamino", Color.purple, 0.55f);
-        shortest = new PathView("Corto", Color.lightBlue, 0.45f);
+        player = CreatePiece("Jugador", Color.blue).AddComponent<PlayerPiece>();
+        aiPiece = CreatePiece("IA", Color.yellow);
+        mine = new PathView("MiCamino", new Color(0.6f, 0.2f, 0.9f), 0.55f);
+        shortest = new PathView("Corto", Color.cyan, 0.45f);
         safest = new PathView("Seguro", Color.green, 0.5f);
+        ai = new PathView("CaminoIA", Color.yellow, 0.6f);
+    }
+
+    GameObject CreatePiece(string name, Color color)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = name;
+        go.transform.localScale = Vector3.one * 0.6f;
+        go.GetComponent<Renderer>().material.color = color;
+        return go;
     }
 
     void Start() => Load(0);
 
     void Load(int index)
     {
+        StopAllCoroutines();
         level = index;
         hits = 0;
-        completed = false;
+        completed = training = false;
+        aiMessage = "";
         maze = new Maze(Maze.Levels[level]);
         builder.Build(maze);
         player.Init(maze);
-        PlaceCamera();
+        player.Frozen = false;
+        aiPiece.SetActive(false);
         recorder = new PathRecorder();
-        mine.Hide();
-        shortest.Hide();
-        safest.Hide();
+        mine.Hide(); shortest.Hide(); safest.Hide(); ai.Hide();
+        PlaceCamera();
     }
 
     void PlaceCamera()
@@ -64,6 +75,7 @@ public class GameManager : MonoBehaviour
     }
 
     void OnWallHit(Vector2Int wall) => hits++;
+
     void OnCompleted()
     {
         completed = true;
@@ -76,17 +88,46 @@ public class GameManager : MonoBehaviour
         if (!completed) recorder.Record(player.transform.position);
     }
 
+    IEnumerator Train()
+    {
+        training = true;
+        player.Frozen = true;
+        aiPiece.SetActive(true);
+        aiPiece.transform.position = Maze.ToWorld(maze.Start);
+
+        var agent = new QLearningAgent(maze);
+        while (agent.Episodes < 2000)
+        {
+            for (int i = 0; i < 10; i++) agent.TrainEpisode();
+            ai.Show(agent.LearnedPath());
+            aiMessage = $"Intento {agent.Episodes} · Choques IA: {agent.Hits}";
+            yield return null;
+        }
+
+        foreach (var cell in agent.LearnedPath())
+        {
+            aiPiece.transform.position = Maze.ToWorld(cell);
+            yield return new WaitForSeconds(0.15f);
+        }
+        training = false;
+        player.Frozen = false;
+    }
+
     void OnGUI()
     {
-        GUILayout.BeginArea(new Rect(10, 10, 220, 300));
+        GUILayout.BeginArea(new Rect(10, 10, 240, 320));
         GUILayout.Box($"Nivel {level + 1} · Choques: {hits}");
         if (GUILayout.Button("Mi camino (morado)")) mine.Toggle(recorder.Cells);
         if (GUILayout.Button("Camino más corto (azul claro)"))
             shortest.Toggle(AStar.Find(maze, new ShortestCost()));
         if (GUILayout.Button("Camino más seguro (verde)"))
             safest.Toggle(AStar.Find(maze, new SafestCost()));
+        GUI.enabled = !training;
+        if (GUILayout.Button("Entrenar IA (amarillo)")) StartCoroutine(Train());
+        GUI.enabled = true;
         if (GUILayout.Button("Reiniciar")) Load(level);
         if (completed && GUILayout.Button("Siguiente nivel")) Load((level + 1) % Maze.Levels.Length);
+        if (aiMessage != "") GUILayout.Box(aiMessage);
         GUILayout.EndArea();
     }
 }

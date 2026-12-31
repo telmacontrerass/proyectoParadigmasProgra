@@ -20,7 +20,12 @@ public class PathView
 
     public void Toggle(List<Vector2Int> path)
     {
-        if (line.positionCount > 0) { Hide(); return; }
+        if (line.positionCount > 0) Hide();
+        else Show(path);
+    }
+
+    public void Show(List<Vector2Int> path)
+    {
         line.positionCount = path.Count;
         for (int i = 0; i < path.Count; i++)
             line.SetPosition(i, Maze.ToWorld(path[i], height));

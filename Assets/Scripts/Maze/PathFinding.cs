@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Strategy: cada estrategia define cuánto cuesta un paso
 public interface IPathCost
 {
     float Cost(Maze maze, Vector2Int next, bool turns);
