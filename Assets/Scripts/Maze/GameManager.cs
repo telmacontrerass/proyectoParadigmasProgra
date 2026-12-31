@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
     PlayerPiece player;
     int level, hits;
     bool completed;
+    PathRecorder recorder;
+    PathView mine;
 
     void Awake()
     {
@@ -16,6 +18,7 @@ public class GameManager : MonoBehaviour
         go.transform.localScale = Vector3.one * 0.6f;
         go.GetComponent<Renderer>().material.color = Color.blue;
         player = go.AddComponent<PlayerPiece>();
+        mine = new PathView("MiCamino", Color.purple, 0.55f);
     }
 
     void Start() => Load(0);
@@ -29,6 +32,8 @@ public class GameManager : MonoBehaviour
         builder.Build(maze);
         player.Init(maze);
         PlaceCamera();
+        recorder = new PathRecorder();
+        mine.Hide();
     }
 
     void PlaceCamera()
@@ -55,12 +60,23 @@ public class GameManager : MonoBehaviour
     }
 
     void OnWallHit(Vector2Int wall) => hits++;
-    void OnCompleted() => completed = true;
+    void OnCompleted()
+    {
+        completed = true;
+        recorder.Record(player.transform.position);
+        recorder.Save(level);
+    }
+
+    void LateUpdate()
+    {
+        if (!completed) recorder.Record(player.transform.position);
+    }
 
     void OnGUI()
     {
         GUILayout.BeginArea(new Rect(10, 10, 220, 300));
         GUILayout.Box($"Nivel {level + 1} · Choques: {hits}");
+        if (GUILayout.Button("Mi camino (morado)")) mine.Toggle(recorder.Cells);
         if (GUILayout.Button("Reiniciar")) Load(level);
         if (completed && GUILayout.Button("Siguiente nivel")) Load((level + 1) % Maze.Levels.Length);
         GUILayout.EndArea();
