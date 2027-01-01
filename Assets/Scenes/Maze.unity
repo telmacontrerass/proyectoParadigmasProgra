@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &103181952 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1574162388283494238, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
+  m_PrefabInstance: {fileID: 683971249}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &149257935
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,6 +180,22 @@ PrefabInstance:
     - target: {fileID: 4542011011022906379, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
       propertyPath: m_Name
       value: DaVinciArm
+      objectReference: {fileID: 0}
+    - target: {fileID: 5985025995580741695, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
+      propertyPath: dedoDerecho
+      value: 
+      objectReference: {fileID: 2015709811}
+    - target: {fileID: 5985025995580741695, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
+      propertyPath: dedoIzquierdo
+      value: 
+      objectReference: {fileID: 103181952}
+    - target: {fileID: 5985025995580741695, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
+      propertyPath: distanciaAbierta
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5985025995580741695, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
+      propertyPath: capasObstaculo.m_Bits
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 8127155628844712682, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -496,6 +517,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &2015709811 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7220778404064735346, guid: fb3f8291d7991424fa0e0455c3a57a2c, type: 3}
+  m_PrefabInstance: {fileID: 683971249}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
