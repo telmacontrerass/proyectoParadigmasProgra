@@ -33,6 +33,8 @@ public class PinzaBasica : MonoBehaviour
     private readonly Collider[] buffer = new Collider[8];
 
     public EstadoPinza Estado => estado;
+    public void Cerrar() { if (estado != EstadoPinza.Cerrada) estado = EstadoPinza.Cerrando; }
+    public void Abrir() { if (estado != EstadoPinza.Abierta) estado = EstadoPinza.Abriendo; }
 
     private void Awake()
     {

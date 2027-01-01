@@ -1,37 +1,39 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 
 public class PlayerPiece : MonoBehaviour
 {
-    const float Half = 0.3f, Speed = 3f;
+    const float Half = 0.18f;
     Maze maze;
-    bool touching; 
-    bool done;     
-    public bool Frozen; 
+    bool touching, done, holding, wasClosed;
+    public bool Frozen;
+    public ArmController arm;
 
     public void Init(Maze m)
     {
         maze = m;
-        done = false;
-        touching = false;
+        done = touching = holding = wasClosed = false;
         transform.position = Maze.ToWorld(m.Start);
     }
 
     void Update()
     {
-        var k = Keyboard.current;
-        if (Frozen || done || maze == null || k == null) return;
+        if (Frozen || done || maze == null || arm == null) return;
 
-        float x = 0, z = 0;
-        if (k.aKey.isPressed || k.leftArrowKey.isPressed) x -= 1;
-        if (k.dKey.isPressed || k.rightArrowKey.isPressed) x += 1;
-        if (k.sKey.isPressed || k.downArrowKey.isPressed) z -= 1;
-        if (k.wKey.isPressed || k.upArrowKey.isPressed) z += 1;
+        Vector3 d = arm.TipPosition - transform.position;
+        d.y = 0;
+        
+        if (!arm.IsClosed) holding = false;
+        else if (!wasClosed && d.magnitude < 0.5f) holding = true;
+        wasClosed = arm.IsClosed;
 
-        float step = Speed * Mathf.Min(Time.deltaTime, 0.05f);
-        bool hitX = TryMove(new Vector3(x * step, 0, 0));
-        bool hitZ = TryMove(new Vector3(0, 0, z * step));
-        if (x != 0 || z != 0) touching = hitX || hitZ;
+        if (d.magnitude > 1f) holding = false; 
+        if (!holding || d.magnitude < 0.01f) return;
+
+        Vector3 step = Vector3.ClampMagnitude(d, 4f * Mathf.Min(Time.deltaTime, 0.05f));
+        bool hitX = TryMove(new Vector3(step.x, 0, 0));
+        bool hitZ = TryMove(new Vector3(0, 0, step.z));
+        touching = hitX || hitZ;
 
         if (Maze.ToCell(transform.position) == maze.Goal)
         {

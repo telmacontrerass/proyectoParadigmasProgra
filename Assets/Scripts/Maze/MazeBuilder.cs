@@ -21,7 +21,7 @@ public class MazeBuilder
 
                 if (maze.IsWall(c))
                 {
-                    walls[c] = Create(Maze.ToWorld(c), Vector3.one,
+                    walls[c] = Create(Maze.ToWorld(c, -0.3f), new Vector3(1, 0.4f, 1),
                     (x + y) % 2 == 0 ? new Color(0.72f, 0.25f, 0.3f) : new Color(0.66f, 0.2f, 0.27f));
                 }
             }
