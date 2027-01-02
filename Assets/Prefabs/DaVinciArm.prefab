@@ -492,8 +492,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d68ab85001649469bab0c388e9f08b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PinzaBasica
-  dedoIzquierdo: {fileID: 0}
-  dedoDerecho: {fileID: 0}
+  dedoIzquierdo: {fileID: 1574162388283494238}
+  dedoDerecho: {fileID: 7220778404064735346}
   distanciaAbierta: 0.3
   distanciaMinima: 0
   velocidad: 0.3
