@@ -14,10 +14,22 @@ public class SurgeryManager : MonoBehaviour
     public event Action MistakeMade;
     public event Action<bool> GameEnded;
 
+    public int Lives => Mathf.Max(0, lives);
+    public float TimeLeft => timeLeft;
+    public int Extracted => extracted;
+    public int Total => organs.Length;
+    public bool Finished => finished;
+    public bool Won => won;
+
     private int extracted;
     private float lastMistake = -10f;
     private bool finished;
     private bool won;
+
+    private void Awake()
+    {
+        gameObject.AddComponent<SurgeryHUD>();
+    }
 
     private void OnEnable()
     {
@@ -68,19 +80,4 @@ public class SurgeryManager : MonoBehaviour
         GameEnded?.Invoke(victory);
     }
 
-    private void OnGUI()
-    {
-        GUI.skin.label.fontSize = 22;
-
-        GUI.Label(new Rect(20, 20, 600, 35), $"Lives: {lives}    Time: {Mathf.CeilToInt(timeLeft)} s");
-        GUI.Label(new Rect(20, 55, 600, 35), $"Organs: {extracted}/{organs.Length}");
-        GUI.Label(new Rect(20, 90, 900, 35), "Grab: WASD, Q/E, F | Cut: arrows, N/M, Enter | R: restart");
-
-        if (!finished) return;
-
-        string message = won ? "Successful surgery!" : "The surgery has failed";
-        GUI.Box(new Rect(Screen.width / 2 - 200, Screen.height / 2 - 60, 400, 120), "");
-        GUI.Label(new Rect(Screen.width / 2 - 130, Screen.height / 2 - 35, 300, 35), message);
-        GUI.Label(new Rect(Screen.width / 2 - 130, Screen.height / 2 + 5, 300, 35), "Press R to retry");
-    }
 }

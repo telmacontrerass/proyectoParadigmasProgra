@@ -26,16 +26,15 @@ public class Organ : MonoBehaviour
     public void Drop()
     {
         IsHeld = false;
-        if (!IsExtracted) transform.position = startPosition;
+        if (!IsExtracted && !cord.IsCut) transform.position = startPosition;
     }
 
     public void MoveTowards(Vector3 target)
     {
-        target.y = transform.position.y;   
+        target.y = transform.position.y;
 
         if (!cord.IsCut)
         {
-            
             Vector3 offset = attachPoint.position - transform.position;
             Vector3 stretch = target + offset - cord.BodyPosition;
             stretch.y = 0f;
@@ -47,11 +46,11 @@ public class Organ : MonoBehaviour
         transform.position = target;
     }
 
-    public void Extract(Vector3 trayPosition)
+    public void Extract(Vector3 basketPosition)
     {
         IsExtracted = true;
         IsHeld = false;
-        transform.position = trayPosition;
+        transform.position = basketPosition;
         Extracted?.Invoke(this);
     }
 }

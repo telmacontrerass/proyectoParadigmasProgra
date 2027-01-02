@@ -39,7 +39,6 @@ public class OrganGrabber : MonoBehaviour
         Vector3 target = arm.TipPosition + offset;
         Held.MoveTowards(target);
 
-       
         if (Cord.FlatDistance(target, Held.transform.position) > slipDistance)
             Drop();
     }
@@ -86,13 +85,4 @@ public class OrganGrabber : MonoBehaviour
         Held = null;
     }
 
-    private void OnGUI()
-    {
-        Organ organ = Nearest(out float distance);
-        if (organ == null) return;
-
-        string status = Held != null ? "Holding " + Held.name : $"{organ.name} at {distance:F2}";
-        GUI.Label(new Rect(20, Screen.height - 40, 900, 35),
-            $"Tweezers: {tweezers.Estado} | Height: {arm.TipPosition.y:F2} | {status}");
-    }
 }

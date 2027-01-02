@@ -15,7 +15,7 @@ public class EdgeDetector : MonoBehaviour
 
     private void LateUpdate()
     {
-        // An organ only counts while it is held
+       
         if (organ != null && !organ.IsHeld)
         {
             touching = false;

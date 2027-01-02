@@ -11,7 +11,6 @@ public class CordCutter : MonoBehaviour
     private ArmController arm;
     private PinzaBasica tweezers;
     private bool wasCutting;
-    private string lastResult = "Press Enter over a tense cord";
 
     private void Awake()
     {
@@ -24,7 +23,7 @@ public class CordCutter : MonoBehaviour
         bool closing = tweezers.Estado == EstadoPinza.Cerrando || tweezers.Estado == EstadoPinza.Cerrada;
         bool cutting = closing && arm.TipPosition.y <= lowHeight;
 
-        // One attempt each time the scissors close down
+        
         if (cutting && !wasCutting) TryCut();
         wasCutting = cutting;
     }
@@ -34,15 +33,7 @@ public class CordCutter : MonoBehaviour
         Cord cord = Nearest(out float distance);
         if (cord == null) return;
 
-        if (distance > reach)
-            lastResult = $"Too far from the cord ({distance:F2})";
-        else if (cord.Tension < minTension)
-            lastResult = $"Cord not tense ({cord.Tension:P0}): pull more with the grab arm";
-        else
-        {
-            cord.Cut();
-            lastResult = "Cut!";
-        }
+        if (distance <= reach && cord.Tension >= minTension) cord.Cut();
     }
 
     private Cord Nearest(out float distance)
@@ -72,12 +63,4 @@ public class CordCutter : MonoBehaviour
         return Vector3.Distance(p, a + ab * t);
     }
 
-    private void OnGUI()
-    {
-        Cord cord = Nearest(out float distance);
-        string status = cord == null ? "" : $"distance {distance:F2}, tension {cord.Tension:P0}";
-
-        GUI.Label(new Rect(20, Screen.height - 75, 1100, 35),
-            $"Scissors: {tweezers.Estado} | {status} | {lastResult}");
-    }
 }
