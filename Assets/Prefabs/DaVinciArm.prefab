@@ -192,7 +192,6 @@ GameObject:
   - component: {fileID: 2691813259035360533}
   - component: {fileID: 7140120055056641951}
   - component: {fileID: 6017806934878290294}
-  - component: {fileID: 8983736363303748694}
   m_Layer: 0
   m_Name: LeftFinger
   m_TagString: Untagged
@@ -293,26 +292,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8983736363303748694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6759209831914722686}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84d68ab85001649469bab0c388e9f08b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PinzaBasica
-  dedoIzquierdo: {fileID: 0}
-  dedoDerecho: {fileID: 0}
-  distanciaAbierta: 0.3
-  distanciaMinima: 0
-  velocidad: 0.3
-  capasObstaculo:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1 &6765762401156803322
 GameObject:
   m_ObjectHideFlags: 0
@@ -325,7 +304,6 @@ GameObject:
   - component: {fileID: 8899374409910905519}
   - component: {fileID: 3987619580431039705}
   - component: {fileID: 8244145660668035004}
-  - component: {fileID: 5362907290464084185}
   m_Layer: 0
   m_Name: RightFinger
   m_TagString: Untagged
@@ -426,26 +404,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5362907290464084185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6765762401156803322}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84d68ab85001649469bab0c388e9f08b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PinzaBasica
-  dedoIzquierdo: {fileID: 0}
-  dedoDerecho: {fileID: 0}
-  distanciaAbierta: 0.3
-  distanciaMinima: 0
-  velocidad: 0.3
-  capasObstaculo:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1 &8248674321565714826
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,8 +450,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d68ab85001649469bab0c388e9f08b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PinzaBasica
-  dedoIzquierdo: {fileID: 0}
-  dedoDerecho: {fileID: 0}
+  dedoIzquierdo: {fileID: 1574162388283494238}
+  dedoDerecho: {fileID: 7220778404064735346}
   distanciaAbierta: 0.3
   distanciaMinima: 0
   velocidad: 0.3
